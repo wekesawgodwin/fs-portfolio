@@ -1,0 +1,10 @@
+node_modules
+.git
+.next
+dist
+.wrangler
+.sites-runtime
+backend/__pycache__
+backend/.pytest_cache
+*.pyc
+.env

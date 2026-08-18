@@ -1,0 +1,333 @@
+[
+  {
+    "slug": "healthcare-rag",
+    "index": "01",
+    "title": "Chart & Query",
+    "category": "Healthcare RAG · Applied NLP",
+    "description": "A full-stack retrieval-augmented generation system that answers questions from uploaded healthcare reference documents and links every claim to its exact supporting excerpt.",
+    "outcome": "Grounded answers with inline, auditable citations",
+    "technologies": ["FastAPI", "React", "ChromaDB", "MiniLM", "PyTorch", "Docker"],
+    "repository_url": "",
+    "featured": true,
+    "detail": {
+      "overline": "Retrieval-augmented generation",
+      "headline": "Healthcare answers that show their evidence.",
+      "intro": "Chart & Query turns a notebook RAG experiment into a deployable product. Users can index PDF, Markdown, or plain-text references, ask follow-up questions, and receive answers constrained to retrieved context with clickable citations back to the source excerpt.",
+      "role": "End-to-end design and engineering",
+      "timeline": "Independent portfolio project",
+      "status": "Working interactive full-stack prototype",
+      "disclaimer": "Educational reference-document summarization only. It is not a clinical decision-support tool and does not provide individualized medical advice.",
+      "metrics": [
+        {"value": "Top 4", "label": "retrieved chunks", "note": "Cosine-similarity retrieval from ChromaDB"},
+        {"value": "800", "label": "character target", "note": "Sentence-aware chunks with 120-character overlap"},
+        {"value": "3", "label": "sample references", "note": "Diabetes, hypertension, and preventive care"},
+        {"value": "Local", "label": "embedding path", "note": "all-MiniLM-L6-v2; no embedding API cost"}
+      ],
+      "problem": {
+        "title": "Generic chat is difficult to audit",
+        "body": "A healthcare answer can sound plausible while being unsupported. The product needed a clear boundary: answer from the user’s reference documents, cite the evidence, and admit when retrieved context is insufficient. The interface also needed to expose the sources without forcing users to inspect logs or raw vectors."
+      },
+      "solution": {
+        "title": "Retrieval, generation, and evidence in one workflow",
+        "body": "FastAPI owns document ingestion and question answering. Text is normalized, split at sentence-aware boundaries, embedded locally, and persisted in ChromaDB. At query time, the top-k most similar chunks are placed into a prompt for a flan-t5-small model fine-tuned in-house on grounded, cited answers. The React interface renders citation markers as controls that focus the matching evidence card."
+      },
+      "architecture": [
+        {"step": "01", "title": "Ingest", "text": "Extract text locally from PDF, Markdown, or plain-text uploads."},
+        {"step": "02", "title": "Chunk", "text": "Create overlapping 800-character windows snapped to nearby sentence boundaries."},
+        {"step": "03", "title": "Embed", "text": "Generate local MiniLM embeddings and persist vectors plus source metadata in ChromaDB, scoped to the uploading browser session."},
+        {"step": "04", "title": "Retrieve", "text": "Embed the question and return the top-k chunks by cosine similarity."},
+        {"step": "05", "title": "Generate", "text": "Feed the retrieved excerpts to a flan-t5-small model fine-tuned to answer only from supplied context and cite it inline; a retrieval-score threshold, not the model itself, decides when context is insufficient."},
+        {"step": "06", "title": "Audit", "text": "Connect answer citations to exact excerpts in a live evidence panel."}
+      ],
+      "decisions": [
+        {"title": "Local embeddings, locally fine-tuned generation", "text": "Indexing and generation both run locally: all-MiniLM-L6-v2 embeds chunks and an in-house fine-tuned flan-t5-small generates the answer, so the whole pipeline needs no API key and no hosted-LLM cost."},
+        {"title": "Sentence-aware overlap", "text": "Fixed windows are adjusted to nearby sentence endings so retrieval does not surface fragments cut off mid-thought."},
+        {"title": "Grounding as an explicit contract", "text": "The system prompt prohibits outside knowledge, requires inline citations, and defines an insufficient-context response."},
+        {"title": "Swappable LLM boundary", "text": "Generation is isolated behind a small client, so a hosted provider or a larger local model could be swapped in later without rewriting retrieval."}
+      ],
+      "challenges": [
+        {"title": "Citations that users can verify", "text": "Returning source names alone was not enough. Each retrieved chunk carries an index, score, source, and excerpt so UI citations can focus the exact evidence.", "outcome": "The answer and evidence panel behave as one auditable surface."},
+        {"title": "Safety without pretending to solve clinical reasoning", "text": "The product is intentionally scoped to reference-document summarization and repeats that limitation at the point of use.", "outcome": "The interface makes the educational boundary visible instead of hiding it in documentation."}
+      ],
+      "evaluation": [
+        {"metric": "Retrieval behavior", "value": "Top-k cosine similarity", "baseline": "Manual document search", "reading": "Relevant excerpts and their scores are visible for every answer."},
+        {"metric": "Grounding", "value": "Required inline citations", "baseline": "Unconstrained chat", "reading": "Answers are instructed to stay inside retrieved evidence and declare gaps."},
+        {"metric": "Indexing cost", "value": "Local embeddings", "baseline": "Hosted embedding API", "reading": "Document ingestion requires no paid embedding request."}
+      ],
+      "data": [
+        {"label": "Accepted documents", "value": "PDF, Office, OpenDocument, EPUB, RTF, web, and text formats"},
+        {"label": "Vector store", "value": "Persistent Chroma collection"},
+        {"label": "Embedding model", "value": "all-MiniLM-L6-v2"},
+        {"label": "Generation", "value": "flan-t5-small, fine-tuned in-house (local, no API)"}
+      ],
+      "limitations": [
+        "Prompt-level grounding reduces hallucination risk but does not prove medical correctness.",
+        "Uploads are scoped by browser session, not authenticated identity — a shared session id could still see that session's documents.",
+        "Retrieval is dense-only; exact medical terms could benefit from hybrid BM25 plus embeddings.",
+        "flan-t5-small was fine-tuned on a small, hand-built set of grounded answers; it generalizes less broadly than a large hosted model would."
+      ],
+      "next_steps": ["Add cross-encoder reranking", "Introduce hybrid retrieval", "Expand the fine-tuning set beyond the 3 sample references", "Add authentication for persistent per-user libraries"]
+    },
+    "demo": {
+      "type": "rag",
+      "documents": [
+        {"name": "diabetes_management_overview.txt", "topic": "Type 2 diabetes", "chunks": 5},
+        {"name": "hypertension_overview.txt", "topic": "Hypertension", "chunks": 5},
+        {"name": "preventive_care_overview.txt", "topic": "Adult preventive care", "chunks": 5}
+      ],
+      "questions": [
+        {
+          "question": "What HbA1c target is typical for adults with type 2 diabetes?",
+          "answer": "For many non-pregnant adults, a typical HbA1c target is below 7%, but the reference emphasizes that targets should be individualized based on age, other health conditions, and the risk of low blood sugar [1].",
+          "sources": [
+            {"title": "diabetes_management_overview.txt", "section": "Blood Glucose Targets", "score": 0.91, "excerpt": "An HbA1c target below 7% is typical for many adults, though targets are individualized based on age, other health conditions, and risk of low blood sugar."}
+          ]
+        },
+        {
+          "question": "What are the stages of hypertension and their thresholds?",
+          "answer": "The reference defines normal as below 120/80 mmHg, elevated as systolic 120–129 with diastolic below 80, stage 1 as systolic 130–139 or diastolic 80–89, and stage 2 as systolic 140 or higher or diastolic 90 or higher [1]. It also notes that one elevated reading does not confirm a diagnosis [2].",
+          "sources": [
+            {"title": "hypertension_overview.txt", "section": "Blood Pressure Categories", "score": 0.94, "excerpt": "Stage 1 hypertension: systolic 130-139 or diastolic 80-89 mmHg. Stage 2 hypertension: systolic 140 or higher, or diastolic 90 or higher."},
+            {"title": "hypertension_overview.txt", "section": "Diagnosis", "score": 0.86, "excerpt": "A single elevated reading does not confirm hypertension; diagnosis typically requires an average of readings taken on two or more separate occasions."}
+          ]
+        },
+        {
+          "question": "When is colorectal cancer screening generally recommended to start?",
+          "answer": "For average-risk adults, the reference says colorectal cancer screening is generally recommended beginning at age 45, using colonoscopy, stool-based testing, or another accepted modality [1]. Individual risk can change the timing.",
+          "sources": [
+            {"title": "preventive_care_overview.txt", "section": "Cancer Screening", "score": 0.92, "excerpt": "Colorectal cancer: Screening, via colonoscopy, stool-based testing, or other modalities, is generally recommended starting at age 45 for average-risk adults."}
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "slug": "fraud-detection",
+    "index": "02",
+    "title": "Claims Audit",
+    "category": "Fraud detection · Research replication",
+    "description": "A full-stack auto-insurance fraud investigation tool that replicates a published ML study on the same 15,420-claim dataset and extends it with a feature-attention neural network.",
+    "outcome": "Reproduced the paper’s best-accuracy and best-F1 findings",
+    "technologies": ["FastAPI", "React", "scikit-learn", "PyTorch", "Boruta", "Docker"],
+    "repository_url": "",
+    "featured": true,
+    "detail": {
+      "overline": "Classification and interpretable ML",
+      "headline": "Fraud detection evaluated beyond headline accuracy.",
+      "intro": "Claims Audit replicates Aslam et al. (2022) on the real historical carclaims dataset, checks the paper’s specific claims, and turns the trained artifacts into an investigator-facing review workflow.",
+      "role": "Research replication, modeling, and full-stack engineering",
+      "timeline": "Independent portfolio project",
+      "status": "Trained models and working dashboard",
+      "disclaimer": "Educational project using historical 1994–1996 claims. It is not a production fraud tool and does not replace human investigation.",
+      "metrics": [
+        {"value": "15,420", "label": "real claims", "note": "Historical US auto-insurance dataset"},
+        {"value": "88.9%", "label": "SVM accuracy", "note": "Highest accuracy at a validation-tuned threshold"},
+        {"value": "0.257", "label": "LogReg F1", "note": "Highest F1 across the four models"},
+        {"value": "2 / 2", "label": "paper claims", "note": "Best-accuracy and best-F1 winners reproduced"}
+      ],
+      "problem": {
+        "title": "Imbalanced fraud data makes accuracy deceptive",
+        "body": "Fraud is only a small share of the dataset. A classifier can appear 94% accurate by predicting every claim as legitimate. The real task is to identify useful fraud signal, choose thresholds without touching the test set, and report precision, recall, F1, specificity, and MCC alongside accuracy."
+      },
+      "solution": {
+        "title": "Replication first, extension second",
+        "body": "The pipeline recreates Boruta feature selection with shadow-feature permutation tests, trains Logistic Regression, SVM, and Naive Bayes, and verifies the original paper’s model rankings. A TabTransformer-style feature-attention neural network is then evaluated as an extension. The dashboard exposes model comparisons, the held-out claims queue, and claim scoring."
+      },
+      "architecture": [
+        {"step": "01", "title": "Prepare", "text": "Preserve ordinal order, encode nominal fields, and maintain classical and neural representations."},
+        {"step": "02", "title": "Select", "text": "Run Boruta from scratch with shuffled shadow features and binomial significance tests."},
+        {"step": "03", "title": "Train", "text": "Fit Logistic Regression, calibrated SVM, Gaussian Naive Bayes, and a feature-attention network."},
+        {"step": "04", "title": "Tune", "text": "Choose each model’s F1-optimal threshold on a held-out validation split, never on test data."},
+        {"step": "05", "title": "Evaluate", "text": "Compare six confusion-matrix metrics and check the paper’s explicit winners."},
+        {"step": "06", "title": "Investigate", "text": "Surface risk scores, thresholds, actual outcomes, and feature findings in a review dashboard."}
+      ],
+      "decisions": [
+        {"title": "Reimplement Boruta", "text": "A from-scratch shadow-feature method matches the study’s methodology instead of substituting generic feature importance."},
+        {"title": "Tune thresholds on validation", "text": "Every classifier receives a validation-derived threshold optimized for F1, preventing majority-class accuracy from masking zero fraud detection."},
+        {"title": "Tokenize real fields, not one-hot columns", "text": "The neural model embeds roughly 31 original fields rather than treating 104 one-hot columns as independent semantic tokens."},
+        {"title": "Report weak attention honestly", "text": "Boruta found clearer global importance than neural attention; the UI says so rather than overstating interpretability."}
+      ],
+      "challenges": [
+        {"title": "A 94% accurate model that caught no fraud", "text": "Default 0.5 thresholds caused calibrated SVM and the neural model to predict only the majority class.", "outcome": "Validation-based F1 threshold search restored non-zero fraud detection and is applied consistently to all models."},
+        {"title": "Meaningless attention over one-hot columns", "text": "The first neural architecture attended over 104 expanded columns, fragmenting fields such as vehicle make.", "outcome": "Per-column embeddings reduced the sequence to real source fields and cut training time substantially."}
+      ],
+      "evaluation": [
+        {"metric": "Accuracy", "value": "SVM 0.889", "baseline": "Paper winner: SVM", "reading": "The original best-accuracy claim reproduced."},
+        {"metric": "F1", "value": "LogReg 0.257", "baseline": "Paper winner: LogReg", "reading": "The original best-F-measure claim reproduced."},
+        {"metric": "Neural extension", "value": "F1 0.232", "baseline": "LogReg F1 0.257", "reading": "Competitive but not the strongest model."},
+        {"metric": "Naive Bayes", "value": "Recall 0.957 / F1 0.114", "baseline": "Gaussian likelihood", "reading": "High recall came with overwhelming false positives."}
+      ],
+      "data": [
+        {"label": "Dataset", "value": "carclaims.csv"},
+        {"label": "Rows", "value": "15,420 real claims"},
+        {"label": "Period", "value": "1994–1996"},
+        {"label": "Representations", "value": "104 encoded columns / ~31 neural tokens"}
+      ],
+      "limitations": [
+        "The dataset is historical and does not represent current claim patterns or policies.",
+        "F1 optimization does not incorporate the insurer’s real cost of missed fraud versus unnecessary investigation.",
+        "Attention weights are weak and should not be interpreted as causal explanations.",
+        "Global feature findings do not yet provide per-claim SHAP explanations."
+      ],
+      "next_steps": ["Cost-sensitive thresholding", "Per-claim SHAP explanations", "OCR/vision extraction for image receipts", "Drift monitoring and scheduled retraining"]
+    },
+    "demo": {
+      "type": "fraud"
+    }
+  },
+  {
+    "slug": "gold-forecast",
+    "index": "03",
+    "title": "Bullion Desk",
+    "category": "Time series · Financial ML",
+    "description": "A two-horizon Transformer research project extended with a live XAU monitor and a resilient GLD market-and-macro train-test benchmark.",
+    "outcome": "Live actual-versus-predicted tracking with chronological evaluation",
+    "technologies": ["FastAPI", "React", "PyTorch", "Transformer", "Nasdaq", "U.S. Treasury", "Cboe", "Docker"],
+    "repository_url": "",
+    "featured": true,
+    "detail": {
+      "overline": "Multi-horizon financial forecasting",
+      "headline": "A gold forecast designed to resist impressive-looking mistakes.",
+      "intro": "Bullion Desk trains a two-head attention-pooling Transformer on real GLD OHLCV aligned with U.S. Treasury yields, Cboe VIX, dollar-index, and WTI data, and serves it live: current XAU/USD spot is displayed separately from the GLD proxy forecast, and every prediction is produced by the same trained checkpoint the backtest was scored on.",
+      "role": "Data engineering, modeling, evaluation, and product engineering",
+      "timeline": "Independent portfolio project",
+      "status": "Live market monitor backed by a trained, served Transformer",
+      "disclaimer": "Educational portfolio project. Live data can be delayed or revised, GLD is a proxy rather than spot gold, and no output is investment advice.",
+      "metrics": [
+        {"value": "55.9%", "label": "daily direction", "note": "Held-out chronological test period"},
+        {"value": "58.8%", "label": "weekly direction", "note": "Compared with a 50% coin-flip baseline"},
+        {"value": "Live", "label": "XAU spot monitor", "note": "Current spot is kept separate from the GLD proxy"},
+        {"value": "80 / 20", "label": "online split", "note": "Chronological training and untouched test period"}
+      ],
+      "problem": {
+        "title": "Financial time series reward leakage and weak baselines",
+        "body": "A 90% daily directional-accuracy target would imply implausible trading performance and usually signals leakage. Forecasting price levels also makes naive persistence look deceptively strong. The project reframed the target as returns, used chronological splits, and compared direction against 50% and error against a zero-return baseline."
+      },
+      "solution": {
+        "title": "Real data, blocked evaluation, two honest horizons",
+        "body": "A 30-day attention-pooling Transformer with separate daily and weekly heads is trained on real GLD OHLCV aligned with U.S. Treasury yield, Cboe VIX, dollar-index, and oil data, then served directly: the same checkpoint scores the backtest and produces the live forecast. Live XAU spot, GLD forecast, baselines, and out-of-sample actual prices are shown separately."
+      },
+      "architecture": [
+        {"step": "01", "title": "Acquire", "text": "Pull real XAU/USD, FX, Treasury, WTI oil, and VIX histories from reproducible public sources."},
+        {"step": "02", "title": "Align", "text": "Join calendars, reconstruct a DXY-style index from six FX components, and protect transforms from market edge cases."},
+        {"step": "03", "title": "Window", "text": "Build 30-day sequences with six per-day features plus two slow context features."},
+        {"step": "04", "title": "Encode", "text": "Use two four-head Transformer blocks and learned-query attention pooling."},
+        {"step": "05", "title": "Forecast", "text": "Produce daily and weekly return estimates from a shared learned state."},
+        {"step": "06", "title": "Monitor", "text": "Refresh real GLD, XAU spot, and independently sourced market/macro data, retrain chronologically, and plot actual versus predicted test prices."}
+      ],
+      "decisions": [
+        {"title": "Forecast returns, not prices", "text": "Zero return is the correct naive baseline; today’s price is not allowed to create a misleadingly easy level forecast."},
+        {"title": "Separate slow context", "text": "Yield-curve slope and VIX level are concatenated after attention because they barely vary inside one 30-day window."},
+        {"title": "Share state across horizons", "text": "Daily and weekly heads reuse one representation instead of learning two disconnected market summaries."},
+        {"title": "Treat weak attention as a result", "text": "Peak attention reached only about 1.03× uniform, supporting the finding that short-horizon direction contains little stable day-level structure."}
+      ],
+      "challenges": [
+        {"title": "Negative WTI broke a log transform", "text": "The 2020-04-20 front-month oil price was negative, so a naive logarithm created undefined values.", "outcome": "Prices are clipped to a positive floor before return computation, keeping the window finite."},
+        {"title": "COVID VIX caused absurd extrapolation", "text": "A jump from roughly 15 to 82 led to one-day forecasts near -11% and degraded RMSE.", "outcome": "Outlier-prone return features are winsorized to ±40%, restoring baseline-competitive error without harming direction."}
+      ],
+      "evaluation": [
+        {"metric": "Daily direction", "value": "55.9%", "baseline": "50.0% coin flip", "reading": "A modest edge, reported without exaggeration."},
+        {"metric": "Weekly direction", "value": "58.8%", "baseline": "50.0% coin flip", "reading": "Close to a comparable published weekly ANN result of 61%."},
+        {"metric": "Daily RMSE", "value": "0.01656", "baseline": "0.01653 zero-return", "reading": "Essentially tied, as expected for noisy daily returns."},
+        {"metric": "Weekly RMSE", "value": "0.03481", "baseline": "0.03516 zero-return", "reading": "Slightly better than the naive baseline."}
+      ],
+      "data": [
+        {"label": "Gold", "value": "Real daily XAU/USD OHLCV, 2004–2025"},
+        {"label": "Dollar", "value": "DXY-style proxy reconstructed from six real FX series"},
+        {"label": "Macro", "value": "US Treasury yields, WTI oil, and VIX"},
+        {"label": "Live monitor", "value": "Nasdaq GLD OHLCV + current XAU spot"}
+      ],
+      "limitations": [
+        "Central-bank purchasing and ETF flows are important but lack a clean free daily feed in this implementation.",
+        "Attention is close to uniform and should not be presented as a strong explanation.",
+        "Public daily data place a practical ceiling on short-horizon directional accuracy.",
+        "The checkpoint is retrained offline on a fixed history snapshot, not continuously online, so its edge can drift as new regimes emerge."
+      ],
+      "next_steps": ["Test 10–20 day horizons", "Add central-bank and ETF flow features", "Persist every live forecast for post-realization monitoring", "Schedule periodic retraining on the freshest history"]
+    },
+    "demo": {
+      "type": "gold"
+    }
+  },
+  {
+    "slug": "stock-vol-forecast",
+    "index": "04",
+    "title": "Volatility Desk",
+    "category": "Volatility forecasting · Explainable ML",
+    "description": "A volatility forecasting service extended from a Transformer experiment into a live real-equity monitor with chronological train-test evaluation.",
+    "outcome": "Real Nasdaq OHLCV, current price tracking, and actual-versus-predicted tests",
+    "technologies": ["FastAPI", "React", "PyTorch", "Transformer", "Nasdaq", "U.S. Treasury", "Cboe", "Docker"],
+    "repository_url": "",
+    "featured": false,
+    "detail": {
+      "overline": "Transformer volatility forecasting",
+      "headline": "A forecasting dashboard where interpretability is tested, not decorated.",
+      "intro": "Volatility Desk monitors five real US equities with a two-head attention-pooling Transformer per ticker, trained on real Nasdaq OHLCV with leakage-safe return, range, volume, and realized-volatility features. Each ticker's checkpoint was trained on the earliest 80% of its history and is served live to forecast next-close return and five-day realized volatility on fresh data.",
+      "role": "Market data engineering, model design, evaluation, API, and frontend",
+      "timeline": "Independent portfolio project",
+      "status": "Live real-equity monitor with chronological retraining",
+      "disclaimer": "Educational portfolio project using delayed public market and macro data. Forecasts can be wrong and are not investment advice.",
+      "metrics": [
+        {"value": "5", "label": "real equities", "note": "Technology, semiconductors, finance, and energy"},
+        {"value": "2019–now", "label": "market history", "note": "Real daily Nasdaq OHLCV"},
+        {"value": "80 / 20", "label": "time split", "note": "No random shuffle or future leakage"},
+        {"value": "2", "label": "forecast views", "note": "Next close and five-day realized volatility"}
+      ],
+      "problem": {
+        "title": "A believable chart can still be meaningless",
+        "body": "The first model produced accurate forecasts while its attention weights stayed within 5% of uniform. Trailing realized-volatility inputs gave the network a shortcut, so it had no reason to identify meaningful days. The dashboard’s main explanation was decorative even though training metrics looked healthy."
+      },
+      "solution": {
+        "title": "Train and serve the same attention-pooling Transformer",
+        "body": "Removing the trailing-volatility shortcut forces the Transformer to build its own notion of 'which days were volatile' through attention. The live dashboard trains that architecture directly on real OHLCV per ticker, reports untouched-test RMSE, MAE, direction and QLIKE, and compares every prediction with last-price or volatility persistence."
+      },
+      "architecture": [
+        {"step": "01", "title": "Acquire", "text": "Fetch AAPL, MSFT, NVDA, JPM, and XOM daily OHLCV from Nasdaq from 2019 through the latest complete session."},
+        {"step": "02", "title": "Engineer", "text": "Compute log return, intraday high–low range, and volume shock for every trading day."},
+        {"step": "03", "title": "Window", "text": "Create chronological 30-day sequences and five-day realized-volatility targets."},
+        {"step": "04", "title": "Train", "text": "Fit regularized price-return and volatility models on the earliest 80% of each ticker history."},
+        {"step": "05", "title": "Test", "text": "Generate predictions for the untouched latest 20% in strict time order."},
+        {"step": "06", "title": "Monitor", "text": "Refresh quotes and resilient U.S. Treasury, Cboe, and dollar-index context, then compare actual prices and realized volatility with predictions and persistence."}
+      ],
+      "decisions": [
+        {"title": "No trailing-volatility shortcut", "text": "rv_5d and rv_21d remain visible in the UI but are excluded from model inputs so attention must build its own volatility summary."},
+        {"title": "Chronological splits", "text": "Train, validation, and test periods preserve event order rather than randomly mixing future and past regimes."},
+        {"title": "QLIKE alongside general error", "text": "A volatility-specific loss complements RMSE and MAE and exposes cases where baseline behavior remains stronger."},
+        {"title": "Attention weights ship with every forecast", "text": "The pooling layer's per-day attention distribution is returned alongside each live prediction, not just logged during training, so collapse toward uniform is visible in the product itself, not only in a training log."}
+      ],
+      "challenges": [
+        {"title": "Attention collapse", "text": "Trailing realized-volatility features summarized the target too directly, letting the network ignore individual days.", "outcome": "Removing them increased peak attention from near-uniform to roughly 1.4–1.6× and made attended days correspond more often to large moves."},
+        {"title": "Accuracy versus explanation", "text": "Removing the shortcut cost some raw performance and did not beat the naive baseline on every ticker.", "outcome": "The trade-off is documented explicitly: use the shortcut for pure accuracy, exclude it when day-level interpretability matters."}
+      ],
+      "evaluation": [
+        {"metric": "Price RMSE", "value": "Computed live", "baseline": "Last observed close", "reading": "Shown separately for every selected equity."},
+        {"metric": "Direction", "value": "Computed live", "baseline": "50% reference", "reading": "Uses only the untouched chronological test period."},
+        {"metric": "Volatility RMSE", "value": "Computed live", "baseline": "21-day persistence", "reading": "Five-day annualized realized volatility target."},
+        {"metric": "QLIKE", "value": "Computed live", "baseline": "Persistence QLIKE", "reading": "Volatility-specific error guards against flattering general metrics."}
+      ],
+      "data": [
+        {"label": "Live universe", "value": "AAPL, MSFT, NVDA, JPM, XOM"},
+        {"label": "Source", "value": "Real Nasdaq daily OHLCV from 2019"},
+        {"label": "Context", "value": "U.S. Treasury 10Y and spread, Cboe VIX, and U.S. Dollar Index"},
+        {"label": "Target", "value": "Next five-day annualized realized volatility"}
+      ],
+      "limitations": [
+        "Public daily data can be delayed, corrected, rate-limited, or temporarily unavailable.",
+        "Performance varies by ticker and regime; beating persistence is not guaranteed — NVDA and XOM's held-out directional accuracy landed below 50% in the current checkpoint.",
+        "Macro readings provide context and should not be interpreted as causal explanations.",
+        "Each ticker's checkpoint is retrained offline on a fixed history snapshot, not continuously online."
+      ],
+      "next_steps": ["Add a fitted GARCH baseline", "Predict volatility intervals", "Persist forecasts and score them when outcomes arrive", "Schedule periodic retraining on the freshest history"]
+    },
+    "demo": {
+      "type": "volatility",
+      "tickers": [
+        {"ticker": "AAPL", "name": "Apple Inc.", "sector": "Technology"},
+        {"ticker": "MSFT", "name": "Microsoft Corp.", "sector": "Technology"},
+        {"ticker": "NVDA", "name": "NVIDIA Corp.", "sector": "Semiconductors"},
+        {"ticker": "JPM", "name": "JPMorgan Chase", "sector": "Financials"},
+        {"ticker": "XOM", "name": "Exxon Mobil", "sector": "Energy"}
+      ]
+    }
+  }
+]

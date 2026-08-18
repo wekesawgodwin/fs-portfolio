@@ -1,0 +1,27 @@
+fastapi>=0.115,<1.0
+uvicorn[standard]>=0.34,<1.0
+SQLAlchemy[asyncio]>=2.0,<3.0
+asyncpg>=0.30,<1.0
+pydantic-settings>=2.8,<3.0
+python-multipart>=0.0.20,<1.0
+PyJWT>=2.10,<3.0
+bleach>=6.2,<7.0
+
+# ML: real orchestration for the fraud/gold/stock-vol/RAG demos
+# Versions pinned to what was actually trained/tested against, not an
+# arbitrary range -- an earlier, untested upper bound here (chromadb <1.0,
+# transformers <5.0) resolved to older majors in the Docker build than the
+# ones the checkpoints and vector-store schema were produced with, which
+# broke Chroma's on-disk collection format at container startup.
+numpy>=2.0,<3.0
+pandas>=2.2,<4.0
+scikit-learn>=1.5,<2.0
+scipy>=1.13,<2.0
+requests>=2.32,<3.0
+torch>=2.4,<3.0
+transformers>=4.45,<6.0
+accelerate>=1.0,<2.0
+sentence-transformers>=3.0,<6.0
+chromadb>=1.5,<2.0
+pypdf>=5.0,<6.0
+docxtpl>=0.16,<1.0

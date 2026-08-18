@@ -1,0 +1,56 @@
+Type 2 Diabetes Management: Patient Education Overview
+
+Type 2 diabetes is a chronic condition in which the body either resists the
+effects of insulin or does not produce enough insulin to maintain normal
+blood glucose levels. Management typically combines lifestyle changes,
+blood glucose monitoring, and medication when needed.
+
+Blood Glucose Targets
+For most non-pregnant adults, a common target range is 80-130 mg/dL before
+meals and less than 180 mg/dL two hours after starting a meal. An HbA1c
+target below 7% is typical for many adults, though targets are individualized
+based on age, other health conditions, and risk of low blood sugar.
+
+Lifestyle Management
+Diet: A meal plan emphasizing vegetables, whole grains, lean protein, and
+controlled carbohydrate portions helps stabilize blood glucose. Consistent
+meal timing supports more predictable glucose patterns.
+Physical activity: At least 150 minutes per week of moderate aerobic
+activity, spread across most days, improves insulin sensitivity. Resistance
+training on two or more days per week is also recommended.
+Weight management: For patients who are overweight, a modest weight loss of
+five to ten percent of body weight can meaningfully improve glucose control.
+
+Medications
+Metformin is generally the first-line medication for type 2 diabetes unless
+contraindicated. It works primarily by reducing glucose production in the
+liver and improving insulin sensitivity. Common side effects include
+gastrointestinal upset, which often improves when the dose is increased
+gradually and taken with food.
+
+When metformin alone does not achieve target glucose levels, additional
+medication classes may be added, including GLP-1 receptor agonists, SGLT2
+inhibitors, DPP-4 inhibitors, sulfonylureas, or insulin. The choice depends
+on factors such as cardiovascular risk, kidney function, weight goals, and
+cost.
+
+Monitoring and Follow-up
+Routine HbA1c testing every three to six months helps track long-term
+control. Patients on insulin or medications that can cause low blood sugar
+should monitor glucose more frequently and be educated on recognizing and
+treating hypoglycemia (symptoms include shakiness, sweating, confusion, and
+rapid heartbeat).
+
+Annual screening is recommended for diabetes-related complications,
+including a dilated eye exam for retinopathy, urine testing for kidney
+disease (microalbuminuria), a foot exam for neuropathy and circulation
+issues, and lipid panel testing for cardiovascular risk.
+
+Self-Management Education
+Structured diabetes self-management education helps patients understand
+their condition, use monitoring equipment correctly, adjust behavior around
+illness or travel, and problem-solve day-to-day challenges. Ongoing support
+from a care team improves long-term outcomes and reduces complication rates.
+
+This document is a general educational summary and does not replace
+individualized guidance from a treating clinician.

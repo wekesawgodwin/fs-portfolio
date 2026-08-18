@@ -1,0 +1,180 @@
+{
+  "n_numeric_ordinal": 16,
+  "nominal_vocab_sizes": [
+    12,
+    7,
+    19,
+    2,
+    7,
+    12,
+    2,
+    4,
+    2,
+    9,
+    3,
+    2,
+    2,
+    2,
+    3
+  ],
+  "numeric_ordinal_columns": [
+    "WeekOfMonth",
+    "WeekOfMonthClaimed",
+    "Age",
+    "RepNumber",
+    "Deductible",
+    "DriverRating",
+    "Year",
+    "VehiclePrice",
+    "Days:Policy-Accident",
+    "Days:Policy-Claim",
+    "PastNumberOfClaims",
+    "AgeOfVehicle",
+    "AgeOfPolicyHolder",
+    "NumberOfSuppliments",
+    "AddressChange-Claim",
+    "NumberOfCars"
+  ],
+  "nominal_columns": [
+    "Month",
+    "DayOfWeek",
+    "Make",
+    "AccidentArea",
+    "DayOfWeekClaimed",
+    "MonthClaimed",
+    "Sex",
+    "MaritalStatus",
+    "Fault",
+    "PolicyType",
+    "VehicleCategory",
+    "PoliceReportFiled",
+    "WitnessPresent",
+    "AgentType",
+    "BasePolicy"
+  ],
+  "nominal_categories": {
+    "Month": [
+      "Apr",
+      "Aug",
+      "Dec",
+      "Feb",
+      "Jan",
+      "Jul",
+      "Jun",
+      "Mar",
+      "May",
+      "Nov",
+      "Oct",
+      "Sep"
+    ],
+    "DayOfWeek": [
+      "Friday",
+      "Monday",
+      "Saturday",
+      "Sunday",
+      "Thursday",
+      "Tuesday",
+      "Wednesday"
+    ],
+    "Make": [
+      "Accura",
+      "BMW",
+      "Chevrolet",
+      "Dodge",
+      "Ferrari",
+      "Ford",
+      "Honda",
+      "Jaguar",
+      "Lexus",
+      "Mazda",
+      "Mecedes",
+      "Mercury",
+      "Nisson",
+      "Pontiac",
+      "Porche",
+      "Saab",
+      "Saturn",
+      "Toyota",
+      "VW"
+    ],
+    "AccidentArea": [
+      "Rural",
+      "Urban"
+    ],
+    "DayOfWeekClaimed": [
+      "Friday",
+      "Monday",
+      "Saturday",
+      "Sunday",
+      "Thursday",
+      "Tuesday",
+      "Wednesday"
+    ],
+    "MonthClaimed": [
+      "Apr",
+      "Aug",
+      "Dec",
+      "Feb",
+      "Jan",
+      "Jul",
+      "Jun",
+      "Mar",
+      "May",
+      "Nov",
+      "Oct",
+      "Sep"
+    ],
+    "Sex": [
+      "Female",
+      "Male"
+    ],
+    "MaritalStatus": [
+      "Divorced",
+      "Married",
+      "Single",
+      "Widow"
+    ],
+    "Fault": [
+      "Policy Holder",
+      "Third Party"
+    ],
+    "PolicyType": [
+      "Sedan - All Perils",
+      "Sedan - Collision",
+      "Sedan - Liability",
+      "Sport - All Perils",
+      "Sport - Collision",
+      "Sport - Liability",
+      "Utility - All Perils",
+      "Utility - Collision",
+      "Utility - Liability"
+    ],
+    "VehicleCategory": [
+      "Sedan",
+      "Sport",
+      "Utility"
+    ],
+    "PoliceReportFiled": [
+      "No",
+      "Yes"
+    ],
+    "WitnessPresent": [
+      "No",
+      "Yes"
+    ],
+    "AgentType": [
+      "External",
+      "Internal"
+    ],
+    "BasePolicy": [
+      "All Perils",
+      "Collision",
+      "Liability"
+    ]
+  },
+  "d_model": 24,
+  "num_heads": 4,
+  "ff_dim": 48,
+  "num_layers": 2,
+  "dropout": 0.2
+}

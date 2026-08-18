@@ -1,0 +1,74 @@
+{
+  "models": {
+    "logistic_regression": {
+      "accuracy": 0.8216601815823605,
+      "precision": 0.17117117117117117,
+      "recall": 0.5135135135135135,
+      "specificity": 0.8413245946878234,
+      "f1": 0.25675675675675674,
+      "mcc": 0.21934074832019698,
+      "confusion_matrix": {
+        "tn": 2439,
+        "fp": 460,
+        "fn": 90,
+        "tp": 95
+      }
+    },
+    "svm": {
+      "accuracy": 0.8894293125810635,
+      "precision": 0.18032786885245902,
+      "recall": 0.23783783783783785,
+      "specificity": 0.931010693342532,
+      "f1": 0.20512820512820512,
+      "mcc": 0.14854333689454963,
+      "confusion_matrix": {
+        "tn": 2699,
+        "fp": 200,
+        "fn": 141,
+        "tp": 44
+      }
+    },
+    "naive_bayes": {
+      "accuracy": 0.10505836575875487,
+      "precision": 0.06043018094912939,
+      "recall": 0.9567567567567568,
+      "specificity": 0.05070714039323905,
+      "f1": 0.11368015414258188,
+      "mcc": 0.008112413578573988,
+      "confusion_matrix": {
+        "tn": 147,
+        "fp": 2752,
+        "fn": 8,
+        "tp": 177
+      }
+    },
+    "feature_attention_nn": {
+      "accuracy": 0.8560311284046692,
+      "precision": 0.17048346055979643,
+      "recall": 0.3621621621621622,
+      "specificity": 0.887547430148327,
+      "f1": 0.23183391003460208,
+      "mcc": 0.17782469538080253,
+      "confusion_matrix": {
+        "tn": 2573,
+        "fp": 326,
+        "fn": 118,
+        "tp": 67
+      }
+    }
+  },
+  "thresholds": {
+    "logistic_regression": 0.6900000000000001,
+    "svm": 0.18000000000000002,
+    "naive_bayes": 0.98,
+    "feature_attention_nn": 0.6900000000000001
+  },
+  "paper_claims": {
+    "best_accuracy_model": "svm",
+    "best_f1_model": "logistic_regression"
+  },
+  "this_run": {
+    "best_accuracy_model": "svm",
+    "best_f1_model": "logistic_regression"
+  }
+}

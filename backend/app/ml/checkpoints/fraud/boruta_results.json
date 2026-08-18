@@ -1,0 +1,759 @@
+{
+  "results": [
+    {
+      "feature": "Deductible",
+      "hit_rate": 1.0,
+      "p_value": 8.673617379884035e-19,
+      "confirmed": true
+    },
+    {
+      "feature": "Fault_Policy Holder",
+      "hit_rate": 1.0,
+      "p_value": 8.673617379884035e-19,
+      "confirmed": true
+    },
+    {
+      "feature": "Fault_Third Party",
+      "hit_rate": 1.0,
+      "p_value": 8.673617379884035e-19,
+      "confirmed": true
+    },
+    {
+      "feature": "PolicyType_Sedan - All Perils",
+      "hit_rate": 1.0,
+      "p_value": 8.673617379884035e-19,
+      "confirmed": true
+    },
+    {
+      "feature": "PolicyType_Sedan - Liability",
+      "hit_rate": 1.0,
+      "p_value": 8.673617379884035e-19,
+      "confirmed": true
+    },
+    {
+      "feature": "VehicleCategory_Sedan",
+      "hit_rate": 1.0,
+      "p_value": 8.673617379884035e-19,
+      "confirmed": true
+    },
+    {
+      "feature": "VehicleCategory_Sport",
+      "hit_rate": 1.0,
+      "p_value": 8.673617379884035e-19,
+      "confirmed": true
+    },
+    {
+      "feature": "BasePolicy_All Perils",
+      "hit_rate": 1.0,
+      "p_value": 8.673617379884035e-19,
+      "confirmed": true
+    },
+    {
+      "feature": "BasePolicy_Liability",
+      "hit_rate": 1.0,
+      "p_value": 8.673617379884035e-19,
+      "confirmed": true
+    },
+    {
+      "feature": "Age",
+      "hit_rate": 0.9833333333333333,
+      "p_value": 5.2909066017292616e-17,
+      "confirmed": true
+    },
+    {
+      "feature": "BasePolicy_Collision",
+      "hit_rate": 0.9666666666666667,
+      "p_value": 1.5881393422567669e-15,
+      "confirmed": true
+    },
+    {
+      "feature": "AddressChange-Claim",
+      "hit_rate": 0.95,
+      "p_value": 3.1269258016219936e-14,
+      "confirmed": true
+    },
+    {
+      "feature": "PastNumberOfClaims",
+      "hit_rate": 0.5166666666666667,
+      "p_value": 0.44871091349571535,
+      "confirmed": false
+    },
+    {
+      "feature": "PolicyType_Sedan - Collision",
+      "hit_rate": 0.43333333333333335,
+      "p_value": 0.8774695834885271,
+      "confirmed": false
+    },
+    {
+      "feature": "VehiclePrice",
+      "hit_rate": 0.26666666666666666,
+      "p_value": 0.9999327429595357,
+      "confirmed": false
+    },
+    {
+      "feature": "PolicyType_Sport - Collision",
+      "hit_rate": 0.18333333333333332,
+      "p_value": 0.9999999191809271,
+      "confirmed": false
+    },
+    {
+      "feature": "AgeOfPolicyHolder",
+      "hit_rate": 0.05,
+      "p_value": 0.9999999999999984,
+      "confirmed": false
+    },
+    {
+      "feature": "RepNumber",
+      "hit_rate": 0.016666666666666666,
+      "p_value": 1.0,
+      "confirmed": false
+    },
+    {
+      "feature": "Make_VW",
+      "hit_rate": 0.016666666666666666,
+      "p_value": 1.0,
+      "confirmed": false
+    },
+    {
+      "feature": "WeekOfMonth",
+      "hit_rate": 0.0,
+      "p_value": 1.0,
+      "confirmed": false
+    },
+    {
+      "feature": "WeekOfMonthClaimed",
+      "hit_rate": 0.0,
+      "p_value": 1.0,
+      "confirmed": false
+    },
+    {
+      "feature": "DriverRating",
+      "hit_rate": 0.0,
+      "p_value": 1.0,
+      "confirmed": false
+    },
+    {
+      "feature": "Year",
+      "hit_rate": 0.0,
+      "p_value": 1.0,
+      "confirmed": false
+    },
+    {
+      "feature": "Days:Policy-Accident",
+      "hit_rate": 0.0,
+      "p_value": 1.0,
+      "confirmed": false
+    },
+    {
+      "feature": "Days:Policy-Claim",
+      "hit_rate": 0.0,
+      "p_value": 1.0,
+      "confirmed": false
+    },
+    {
+      "feature": "AgeOfVehicle",
+      "hit_rate": 0.0,
+      "p_value": 1.0,
+      "confirmed": false
+    },
+    {
+      "feature": "NumberOfSuppliments",
+      "hit_rate": 0.0,
+      "p_value": 1.0,
+      "confirmed": false
+    },
+    {
+      "feature": "NumberOfCars",
+      "hit_rate": 0.0,
+      "p_value": 1.0,
+      "confirmed": false
+    },
+    {
+      "feature": "Month_Apr",
+      "hit_rate": 0.0,
+      "p_value": 1.0,
+      "confirmed": false
+    },
+    {
+      "feature": "Month_Aug",
+      "hit_rate": 0.0,
+      "p_value": 1.0,
+      "confirmed": false
+    },
+    {
+      "feature": "Month_Dec",
+      "hit_rate": 0.0,
+      "p_value": 1.0,
+      "confirmed": false
+    },
+    {
+      "feature": "Month_Feb",
+      "hit_rate": 0.0,
+      "p_value": 1.0,
+      "confirmed": false
+    },
+    {
+      "feature": "Month_Jan",
+      "hit_rate": 0.0,
+      "p_value": 1.0,
+      "confirmed": false
+    },
+    {
+      "feature": "Month_Jul",
+      "hit_rate": 0.0,
+      "p_value": 1.0,
+      "confirmed": false
+    },
+    {
+      "feature": "Month_Jun",
+      "hit_rate": 0.0,
+      "p_value": 1.0,
+      "confirmed": false
+    },
+    {
+      "feature": "Month_Mar",
+      "hit_rate": 0.0,
+      "p_value": 1.0,
+      "confirmed": false
+    },
+    {
+      "feature": "Month_May",
+      "hit_rate": 0.0,
+      "p_value": 1.0,
+      "confirmed": false
+    },
+    {
+      "feature": "Month_Nov",
+      "hit_rate": 0.0,
+      "p_value": 1.0,
+      "confirmed": false
+    },
+    {
+      "feature": "Month_Oct",
+      "hit_rate": 0.0,
+      "p_value": 1.0,
+      "confirmed": false
+    },
+    {
+      "feature": "Month_Sep",
+      "hit_rate": 0.0,
+      "p_value": 1.0,
+      "confirmed": false
+    },
+    {
+      "feature": "DayOfWeek_Friday",
+      "hit_rate": 0.0,
+      "p_value": 1.0,
+      "confirmed": false
+    },
+    {
+      "feature": "DayOfWeek_Monday",
+      "hit_rate": 0.0,
+      "p_value": 1.0,
+      "confirmed": false
+    },
+    {
+      "feature": "DayOfWeek_Saturday",
+      "hit_rate": 0.0,
+      "p_value": 1.0,
+      "confirmed": false
+    },
+    {
+      "feature": "DayOfWeek_Sunday",
+      "hit_rate": 0.0,
+      "p_value": 1.0,
+      "confirmed": false
+    },
+    {
+      "feature": "DayOfWeek_Thursday",
+      "hit_rate": 0.0,
+      "p_value": 1.0,
+      "confirmed": false
+    },
+    {
+      "feature": "DayOfWeek_Tuesday",
+      "hit_rate": 0.0,
+      "p_value": 1.0,
+      "confirmed": false
+    },
+    {
+      "feature": "DayOfWeek_Wednesday",
+      "hit_rate": 0.0,
+      "p_value": 1.0,
+      "confirmed": false
+    },
+    {
+      "feature": "Make_Accura",
+      "hit_rate": 0.0,
+      "p_value": 1.0,
+      "confirmed": false
+    },
+    {
+      "feature": "Make_BMW",
+      "hit_rate": 0.0,
+      "p_value": 1.0,
+      "confirmed": false
+    },
+    {
+      "feature": "Make_Chevrolet",
+      "hit_rate": 0.0,
+      "p_value": 1.0,
+      "confirmed": false
+    },
+    {
+      "feature": "Make_Dodge",
+      "hit_rate": 0.0,
+      "p_value": 1.0,
+      "confirmed": false
+    },
+    {
+      "feature": "Make_Ferrari",
+      "hit_rate": 0.0,
+      "p_value": 1.0,
+      "confirmed": false
+    },
+    {
+      "feature": "Make_Ford",
+      "hit_rate": 0.0,
+      "p_value": 1.0,
+      "confirmed": false
+    },
+    {
+      "feature": "Make_Honda",
+      "hit_rate": 0.0,
+      "p_value": 1.0,
+      "confirmed": false
+    },
+    {
+      "feature": "Make_Jaguar",
+      "hit_rate": 0.0,
+      "p_value": 1.0,
+      "confirmed": false
+    },
+    {
+      "feature": "Make_Lexus",
+      "hit_rate": 0.0,
+      "p_value": 1.0,
+      "confirmed": false
+    },
+    {
+      "feature": "Make_Mazda",
+      "hit_rate": 0.0,
+      "p_value": 1.0,
+      "confirmed": false
+    },
+    {
+      "feature": "Make_Mecedes",
+      "hit_rate": 0.0,
+      "p_value": 1.0,
+      "confirmed": false
+    },
+    {
+      "feature": "Make_Mercury",
+      "hit_rate": 0.0,
+      "p_value": 1.0,
+      "confirmed": false
+    },
+    {
+      "feature": "Make_Nisson",
+      "hit_rate": 0.0,
+      "p_value": 1.0,
+      "confirmed": false
+    },
+    {
+      "feature": "Make_Pontiac",
+      "hit_rate": 0.0,
+      "p_value": 1.0,
+      "confirmed": false
+    },
+    {
+      "feature": "Make_Porche",
+      "hit_rate": 0.0,
+      "p_value": 1.0,
+      "confirmed": false
+    },
+    {
+      "feature": "Make_Saab",
+      "hit_rate": 0.0,
+      "p_value": 1.0,
+      "confirmed": false
+    },
+    {
+      "feature": "Make_Saturn",
+      "hit_rate": 0.0,
+      "p_value": 1.0,
+      "confirmed": false
+    },
+    {
+      "feature": "Make_Toyota",
+      "hit_rate": 0.0,
+      "p_value": 1.0,
+      "confirmed": false
+    },
+    {
+      "feature": "AccidentArea_Rural",
+      "hit_rate": 0.0,
+      "p_value": 1.0,
+      "confirmed": false
+    },
+    {
+      "feature": "AccidentArea_Urban",
+      "hit_rate": 0.0,
+      "p_value": 1.0,
+      "confirmed": false
+    },
+    {
+      "feature": "DayOfWeekClaimed_Friday",
+      "hit_rate": 0.0,
+      "p_value": 1.0,
+      "confirmed": false
+    },
+    {
+      "feature": "DayOfWeekClaimed_Monday",
+      "hit_rate": 0.0,
+      "p_value": 1.0,
+      "confirmed": false
+    },
+    {
+      "feature": "DayOfWeekClaimed_Saturday",
+      "hit_rate": 0.0,
+      "p_value": 1.0,
+      "confirmed": false
+    },
+    {
+      "feature": "DayOfWeekClaimed_Sunday",
+      "hit_rate": 0.0,
+      "p_value": 1.0,
+      "confirmed": false
+    },
+    {
+      "feature": "DayOfWeekClaimed_Thursday",
+      "hit_rate": 0.0,
+      "p_value": 1.0,
+      "confirmed": false
+    },
+    {
+      "feature": "DayOfWeekClaimed_Tuesday",
+      "hit_rate": 0.0,
+      "p_value": 1.0,
+      "confirmed": false
+    },
+    {
+      "feature": "DayOfWeekClaimed_Wednesday",
+      "hit_rate": 0.0,
+      "p_value": 1.0,
+      "confirmed": false
+    },
+    {
+      "feature": "MonthClaimed_Apr",
+      "hit_rate": 0.0,
+      "p_value": 1.0,
+      "confirmed": false
+    },
+    {
+      "feature": "MonthClaimed_Aug",
+      "hit_rate": 0.0,
+      "p_value": 1.0,
+      "confirmed": false
+    },
+    {
+      "feature": "MonthClaimed_Dec",
+      "hit_rate": 0.0,
+      "p_value": 1.0,
+      "confirmed": false
+    },
+    {
+      "feature": "MonthClaimed_Feb",
+      "hit_rate": 0.0,
+      "p_value": 1.0,
+      "confirmed": false
+    },
+    {
+      "feature": "MonthClaimed_Jan",
+      "hit_rate": 0.0,
+      "p_value": 1.0,
+      "confirmed": false
+    },
+    {
+      "feature": "MonthClaimed_Jul",
+      "hit_rate": 0.0,
+      "p_value": 1.0,
+      "confirmed": false
+    },
+    {
+      "feature": "MonthClaimed_Jun",
+      "hit_rate": 0.0,
+      "p_value": 1.0,
+      "confirmed": false
+    },
+    {
+      "feature": "MonthClaimed_Mar",
+      "hit_rate": 0.0,
+      "p_value": 1.0,
+      "confirmed": false
+    },
+    {
+      "feature": "MonthClaimed_May",
+      "hit_rate": 0.0,
+      "p_value": 1.0,
+      "confirmed": false
+    },
+    {
+      "feature": "MonthClaimed_Nov",
+      "hit_rate": 0.0,
+      "p_value": 1.0,
+      "confirmed": false
+    },
+    {
+      "feature": "MonthClaimed_Oct",
+      "hit_rate": 0.0,
+      "p_value": 1.0,
+      "confirmed": false
+    },
+    {
+      "feature": "MonthClaimed_Sep",
+      "hit_rate": 0.0,
+      "p_value": 1.0,
+      "confirmed": false
+    },
+    {
+      "feature": "Sex_Female",
+      "hit_rate": 0.0,
+      "p_value": 1.0,
+      "confirmed": false
+    },
+    {
+      "feature": "Sex_Male",
+      "hit_rate": 0.0,
+      "p_value": 1.0,
+      "confirmed": false
+    },
+    {
+      "feature": "MaritalStatus_Divorced",
+      "hit_rate": 0.0,
+      "p_value": 1.0,
+      "confirmed": false
+    },
+    {
+      "feature": "MaritalStatus_Married",
+      "hit_rate": 0.0,
+      "p_value": 1.0,
+      "confirmed": false
+    },
+    {
+      "feature": "MaritalStatus_Single",
+      "hit_rate": 0.0,
+      "p_value": 1.0,
+      "confirmed": false
+    },
+    {
+      "feature": "MaritalStatus_Widow",
+      "hit_rate": 0.0,
+      "p_value": 1.0,
+      "confirmed": false
+    },
+    {
+      "feature": "PolicyType_Sport - All Perils",
+      "hit_rate": 0.0,
+      "p_value": 1.0,
+      "confirmed": false
+    },
+    {
+      "feature": "PolicyType_Sport - Liability",
+      "hit_rate": 0.0,
+      "p_value": 1.0,
+      "confirmed": false
+    },
+    {
+      "feature": "PolicyType_Utility - All Perils",
+      "hit_rate": 0.0,
+      "p_value": 1.0,
+      "confirmed": false
+    },
+    {
+      "feature": "PolicyType_Utility - Collision",
+      "hit_rate": 0.0,
+      "p_value": 1.0,
+      "confirmed": false
+    },
+    {
+      "feature": "PolicyType_Utility - Liability",
+      "hit_rate": 0.0,
+      "p_value": 1.0,
+      "confirmed": false
+    },
+    {
+      "feature": "VehicleCategory_Utility",
+      "hit_rate": 0.0,
+      "p_value": 1.0,
+      "confirmed": false
+    },
+    {
+      "feature": "PoliceReportFiled_No",
+      "hit_rate": 0.0,
+      "p_value": 1.0,
+      "confirmed": false
+    },
+    {
+      "feature": "PoliceReportFiled_Yes",
+      "hit_rate": 0.0,
+      "p_value": 1.0,
+      "confirmed": false
+    },
+    {
+      "feature": "WitnessPresent_No",
+      "hit_rate": 0.0,
+      "p_value": 1.0,
+      "confirmed": false
+    },
+    {
+      "feature": "WitnessPresent_Yes",
+      "hit_rate": 0.0,
+      "p_value": 1.0,
+      "confirmed": false
+    },
+    {
+      "feature": "AgentType_External",
+      "hit_rate": 0.0,
+      "p_value": 1.0,
+      "confirmed": false
+    },
+    {
+      "feature": "AgentType_Internal",
+      "hit_rate": 0.0,
+      "p_value": 1.0,
+      "confirmed": false
+    }
+  ],
+  "dl_attention_ranking": [
+    {
+      "feature": "Year",
+      "attention_weight": 0.04604674130678177
+    },
+    {
+      "feature": "Fault",
+      "attention_weight": 0.04590413719415665
+    },
+    {
+      "feature": "AgeOfVehicle",
+      "attention_weight": 0.04379097372293472
+    },
+    {
+      "feature": "VehiclePrice",
+      "attention_weight": 0.042414840310811996
+    },
+    {
+      "feature": "RepNumber",
+      "attention_weight": 0.041913144290447235
+    },
+    {
+      "feature": "WeekOfMonthClaimed",
+      "attention_weight": 0.04163883998990059
+    },
+    {
+      "feature": "DriverRating",
+      "attention_weight": 0.04159288853406906
+    },
+    {
+      "feature": "NumberOfSuppliments",
+      "attention_weight": 0.04125191271305084
+    },
+    {
+      "feature": "WeekOfMonth",
+      "attention_weight": 0.04111533612012863
+    },
+    {
+      "feature": "AddressChange-Claim",
+      "attention_weight": 0.04069853946566582
+    },
+    {
+      "feature": "AgeOfPolicyHolder",
+      "attention_weight": 0.04026885703206062
+    },
+    {
+      "feature": "Age",
+      "attention_weight": 0.03948588669300079
+    },
+    {
+      "feature": "PastNumberOfClaims",
+      "attention_weight": 0.03901379555463791
+    },
+    {
+      "feature": "NumberOfCars",
+      "attention_weight": 0.038985058665275574
+    },
+    {
+      "feature": "DayOfWeek",
+      "attention_weight": 0.03646772727370262
+    },
+    {
+      "feature": "Days:Policy-Claim",
+      "attention_weight": 0.03630378842353821
+    },
+    {
+      "feature": "PoliceReportFiled",
+      "attention_weight": 0.036185115575790405
+    },
+    {
+      "feature": "Days:Policy-Accident",
+      "attention_weight": 0.035701949149370193
+    },
+    {
+      "feature": "Deductible",
+      "attention_weight": 0.03552401438355446
+    },
+    {
+      "feature": "VehicleCategory",
+      "attention_weight": 0.03262212499976158
+    },
+    {
+      "feature": "AgentType",
+      "attention_weight": 0.029561327770352364
+    },
+    {
+      "feature": "MaritalStatus",
+      "attention_weight": 0.024770451709628105
+    },
+    {
+      "feature": "Month",
+      "attention_weight": 0.020886916667222977
+    },
+    {
+      "feature": "MonthClaimed",
+      "attention_weight": 0.019719813019037247
+    },
+    {
+      "feature": "Make",
+      "attention_weight": 0.019549239426851273
+    },
+    {
+      "feature": "AccidentArea",
+      "attention_weight": 0.019262198358774185
+    },
+    {
+      "feature": "BasePolicy",
+      "attention_weight": 0.018193673342466354
+    },
+    {
+      "feature": "DayOfWeekClaimed",
+      "attention_weight": 0.017637280747294426
+    },
+    {
+      "feature": "PolicyType",
+      "attention_weight": 0.017631448805332184
+    },
+    {
+      "feature": "Sex",
+      "attention_weight": 0.009075026959180832
+    },
+    {
+      "feature": "WitnessPresent",
+      "attention_weight": 0.0067870281636714935
+    }
+  ],
+  "paper_claimed_top_features": [
+    "Fault",
+    "BasePolicy",
+    "AgeOfPolicyHolder"
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "symbol": "JPM",
+  "feature_columns": [
+    "log_return",
+    "hl_range",
+    "volume_z"
+  ],
+  "context_columns": [],
+  "head_names": [
+    "next_return",
+    "vol_5"
+  ],
+  "seq_len": 30,
+  "d_model": 32,
+  "num_heads": 4,
+  "ff_dim": 64,
+  "num_layers": 2,
+  "dropout": 0.15,
+  "raw_observations": 1915,
+  "total_samples": 1862,
+  "train_samples": 1340,
+  "val_samples": 149,
+  "test_samples": 373,
+  "last_date": "2026-08-07"
+}

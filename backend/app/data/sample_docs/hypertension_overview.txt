@@ -1,0 +1,60 @@
+Hypertension: Patient Education Overview
+
+Hypertension, or high blood pressure, is a common condition in which the
+force of blood against artery walls is persistently elevated. Left
+unmanaged, it increases the risk of heart attack, stroke, kidney disease,
+and other complications.
+
+Blood Pressure Categories
+Normal: below 120/80 mmHg
+Elevated: systolic 120-129 and diastolic below 80 mmHg
+Stage 1 hypertension: systolic 130-139 or diastolic 80-89 mmHg
+Stage 2 hypertension: systolic 140 or higher, or diastolic 90 or higher
+A single elevated reading does not confirm hypertension; diagnosis
+typically requires an average of readings taken on two or more separate
+occasions, ideally including out-of-office measurements such as home
+monitoring or ambulatory monitoring.
+
+Lifestyle Interventions
+Sodium reduction: Limiting sodium intake, generally to less than 2,300 mg
+per day and often lower for greater effect, can meaningfully reduce blood
+pressure.
+Dietary pattern: Eating patterns rich in fruits, vegetables, whole grains,
+and low-fat dairy, while limiting saturated fat, are associated with
+measurable blood pressure reductions.
+Physical activity: Regular aerobic exercise, such as 150 minutes per week
+of brisk walking, lowers blood pressure over time.
+Alcohol and weight: Limiting alcohol intake and achieving a healthy body
+weight both contribute to better control.
+Smoking: While smoking cessation does not directly lower baseline blood
+pressure long-term, it substantially reduces overall cardiovascular risk.
+
+Medications
+First-line medication classes include thiazide-type diuretics, calcium
+channel blockers, and ACE inhibitors or angiotensin receptor blockers
+(ARBs). The choice often depends on coexisting conditions: ACE
+inhibitors or ARBs are frequently preferred in patients with diabetes or
+chronic kidney disease due to additional protective effects, while
+calcium channel blockers are often well tolerated across diverse patient
+groups.
+
+Many patients require more than one medication class to reach target
+blood pressure. Combination therapy, sometimes as a single pill containing
+two agents, can improve adherence compared to taking multiple separate
+pills.
+
+Monitoring
+Home blood pressure monitoring, using a validated upper-arm cuff, is
+encouraged for patients on treatment. Readings should be taken while
+seated, after a few minutes of rest, with the arm supported at heart
+level. Bringing a log of home readings to follow-up visits helps guide
+treatment adjustments.
+
+Special Considerations
+Resistant hypertension, defined as blood pressure that remains above goal
+despite three or more medications at optimal doses (including a diuretic),
+may warrant evaluation for secondary causes such as kidney artery
+narrowing, sleep apnea, or hormonal conditions.
+
+This document is a general educational summary and does not replace
+individualized guidance from a treating clinician.

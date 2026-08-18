@@ -1,0 +1,31 @@
+{
+  "symbol": "GLD",
+  "feature_columns": [
+    "gold_log_return",
+    "gold_hl_range",
+    "dxy_log_return_1d",
+    "yield_change_1d",
+    "oil_log_return",
+    "vix_log_return"
+  ],
+  "context_columns": [
+    "yield_curve_slope",
+    "vix_level_log"
+  ],
+  "head_names": [
+    "daily_return",
+    "weekly_return"
+  ],
+  "seq_len": 30,
+  "d_model": 32,
+  "num_heads": 4,
+  "ff_dim": 64,
+  "num_layers": 2,
+  "dropout": 0.15,
+  "raw_observations": 1914,
+  "total_samples": 1879,
+  "train_samples": 1352,
+  "val_samples": 151,
+  "test_samples": 376,
+  "last_date": "2026-08-07"
+}
